@@ -463,6 +463,10 @@ xfdesktop_file_icon_manager_constructed(GObject *obj)
 #endif
 
     XfconfChannel *channel = xfdesktop_icon_view_manager_get_channel(XFDESKTOP_ICON_VIEW_MANAGER(fmanager));
+    /* On a first start there may be no folder yet.  The model makes it, and
+     * says so when it can't, but only later; the desktop's own icon needs its
+     * file info here. */
+    g_file_make_directory_with_parents(fmanager->folder, NULL, NULL);
     GFileInfo *desktop_info = g_file_query_info(fmanager->folder,
                                                 XFDESKTOP_FILE_INFO_NAMESPACE,
                                                 G_FILE_QUERY_INFO_NONE,
